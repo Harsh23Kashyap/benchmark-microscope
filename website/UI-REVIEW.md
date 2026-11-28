@@ -36,7 +36,7 @@ Clean Slop and Humanizer review removed filler and tightened the published copy 
 ## Remaining refinements and limits
 
 - Verify the unresolved utility contrast nodes with a spoken screen-reader and additional native focus checks. Automated zero-violation reports do not establish spoken behavior.
-- Measure the actual hosted page before deciding whether the approximately 2 MB saved-run payload warrants a smaller loading strategy. No performance result has been inferred from file size.
+- The actual hosted payload measured 98 mobile and 100 desktop performance in the dated official report. No additional loading strategy is justified by file size alone; repeat the measurement if runtime behavior changes.
 - Keep new studies out of this explorer until they have independently checked outputs. The current application demonstrates saved-budget inspection and task-priority changes; human review-time benefits have not been measured.
 
 Files audited: `template.html`, `style.css`, `app.js`, `build.py`, `editor.html`, `copy.json`, `UI-SPEC.md`, asset records, actual built HTML/data and the research findings. Final deployment/performance evidence is recorded separately in [QUALITY.md](../QUALITY.md).

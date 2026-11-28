@@ -2,6 +2,8 @@
 
 A small evaluation can estimate a model's overall score while missing one of its tasks. This project replays released binary model responses to inspect that trade-off. Its Coverage CAT extension improved the mean worst-task error but missed the prespecified aggregate-accuracy target.
 
+[Open the interactive application](https://harsh23kashyap.github.io/benchmark-microscope/) · [Source repository](https://github.com/Harsh23Kashyap/benchmark-microscope) · [Browser and delivery checks](QUALITY.md)
+
 At 103 questions, the provider-balanced mean absolute score error was **1.2754 percentage points** for Coverage CAT and **0.8133 points** for the stronger Mixture-quota CAT control selected on development data. Coverage CAT's error was 0.4621 points higher. Its mean worst-task error was lower: 5.6491 versus 7.5456 points. These are distinct outcomes; the primary target was missed.
 
 The application lets you inspect the actual question sequence, change the task priorities, compare six methods at three budgets, and read every plotted value as a table. It replays checked measurements without making new model requests.

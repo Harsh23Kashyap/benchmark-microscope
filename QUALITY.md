@@ -33,6 +33,24 @@ Spoken screen-reader output, physical phones, OS-level reduced-motion settings, 
 
 The delivery workflow is prepared for Ubuntu 24.04 and Python 3.11.14, with reviewed action revisions pinned by SHA. It runs tests, lint, the independent scalar recount and the hash-bound build before a separate Pages deployment job.
 
-Public repository creation, successful remote CI, hosted artifact hash checks and official mobile/desktop PageSpeed Insights measurements are pending at this record's initial commit. Their actual results will be added after deployment. No local or hypothetical performance score is presented as a hosted measurement.
+The [public repository](https://github.com/Harsh23Kashyap/benchmark-microscope) and [hosted application](https://harsh23kashyap.github.io/benchmark-microscope/) are live. The measured implementation is `c1686ddfa33c7bb6bcfa9fce7d5330872f4683e8`; [Actions run 46157577994](https://github.com/Harsh23Kashyap/benchmark-microscope/actions/runs/46157577994) passed its build and separate deployment. All 13 served runtime/error-page assets match the local build byte for byte, including HTML, application code/data, numeric summary, provenance, fonts/licences, icon and custom 404 page. The additional `.nojekyll` deployment marker is not served: its URL returns the custom 404 page. The original complete probe and this distinction are preserved privately.
+
+The hosted native spot check changed Uniform random to the 26-question budget and observed the saved 59.5% estimate, 51.6% reference, 7.96 pp error and absent interval. This is a functioning hosted replay check, separate from the complete local control audit.
+
+Official PageSpeed Insights ran on 28 November 2026 at 20:34:34 IST with Lighthouse 13.6.0. These are one-run laboratory measurements of the implementation above; CrUX field data were unavailable. The report's accessibility score does not replace the wider state audit or spoken screen-reader testing.
+
+| Measurement | Mobile | Desktop |
+| --- | ---: | ---: |
+| Performance | 98 | 100 |
+| Automated accessibility | 100 | 100 |
+| Best practices | 100 | 100 |
+| SEO | 100 | 100 |
+| First contentful paint | 0.974 s | 0.298 s |
+| Largest contentful paint | 0.974 s | 0.298 s |
+| Total blocking time | 0 ms | 0 ms |
+| Cumulative layout shift | 0 | 0.002 displayed |
+| Speed Index | 3.922 s | 0.399 s |
+
+The desktop calculator rounded layout shift to zero; the visible metric displayed 0.002, which is retained here. See the [official mobile report](https://pagespeed.web.dev/analysis/https-harsh23kashyap-github-io-benchmark-microscope/d7s8b3ejju9s3wp2k1z1dn?form_factor=mobile) and [desktop report](https://pagespeed.web.dev/analysis/https-harsh23kashyap-github-io-benchmark-microscope/d7s8b3ejju9s3wp2k1z1dn?form_factor=desktop). The deployed runtime remains the measured implementation. Subsequent documentation-only commits preserve these measured application bytes; final remote CI is tracked by their exact commit.
 
 The privacy-reviewed publication scope contains the selected numeric bank, licensed HELM component, authored code, measured outputs, documentation, interface and font licences. Raw source clones, paper PDFs, private browser evidence and correspondence are excluded. This project sends no professor email.
