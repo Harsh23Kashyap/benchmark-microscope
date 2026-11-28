@@ -1,0 +1,33 @@
+{
+  "calibration_sha256": "31db92e03b6137e682fa394b5b2680d4f86763a8ed647d3d4aa8ae1231831457",
+  "metadata_sha256": "fb905bd4e9406ae921f3cb2064e7db505eaf1ff2634b6bf72fa91d300f1a1575",
+  "study_sha256": "684afdac9f902d5897be43877adcca4f968e509652babcaf895496415557bd30",
+  "banks": [
+    {
+      "bank": "pooled",
+      "loss": 1746.3932977720071,
+      "max_projected_gradient": 7.8055479355299e-05
+    },
+    {
+      "bank": "task-0",
+      "loss": 455.2145321673609,
+      "max_projected_gradient": 0.00016302748049212834
+    },
+    {
+      "bank": "task-1",
+      "loss": 239.96920002904918,
+      "max_projected_gradient": 7.550075818738705e-05
+    },
+    {
+      "bank": "task-2",
+      "loss": 518.0549782610165,
+      "max_projected_gradient": 3.6301913280523124e-05
+    },
+    {
+      "bank": "task-3",
+      "loss": 260.7259383516791,
+      "max_projected_gradient": 1.9950131963332104e-05
+    }
+  ],
+  "passed": true
+}

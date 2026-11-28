@@ -1,0 +1,29 @@
+{
+  "selected": "weighted-cat",
+  "development": {
+    "random": {
+      "mae": 0.0303287366130692,
+      "worst_task": 0.06793029198120237
+    },
+    "stratified": {
+      "mae": 0.02923277243589744,
+      "worst_task": 0.06588942307692311
+    },
+    "pooled-cat": {
+      "mae": 0.02529383486703237,
+      "worst_task": 0.06932035489901095
+    },
+    "task-cat": {
+      "mae": 0.020864364311162002,
+      "worst_task": 0.05561736170401667
+    },
+    "weighted-cat": {
+      "mae": 0.007877425913714728,
+      "worst_task": 0.08908051058225791
+    }
+  },
+  "provider_weighting": "equal provider, then models/seeds/focused mixtures",
+  "dev_file_sha256": "de77b8086f5db638b51f6afc8f896ea8628ad03ea700f13e57102fb22bc5cb7b",
+  "calibration_sha256": "31db92e03b6137e682fa394b5b2680d4f86763a8ed647d3d4aa8ae1231831457",
+  "held_out_outcomes_opened": false
+}
