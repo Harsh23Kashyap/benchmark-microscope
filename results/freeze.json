@@ -1,0 +1,43 @@
+{
+  "frozen_at_utc": "2026-11-28T01:32:38.498509+00:00",
+  "before_any_real_calibration_or_dev_test_score": true,
+  "source_parquet_sha256": "01006b4ecbdb98ee2f3b6906caa81eaf188ea89efdce9328bcfe57fdcd29beff",
+  "files": {
+    "PROTOCOL.md": "34e92ecf2cd344681eff0925be4f8e011f912f2b4135f4f1474e31b3b2be19fa",
+    "SOURCES.md": "820a002bbcb26168b70d14092f17dd57a2622d6f400560e7498d0a4fa6eeb00d",
+    "requirements.txt": "94ccd92460b5aef4bccf67febb19130c6e4f72d1a601ccfb849053aa7938bad1",
+    "requirements.lock": "3a245d74f2261a4e456c672c3ee96089a560158053fbc3c5381b707942ea7e47",
+    "data/study.npz": "684afdac9f902d5897be43877adcca4f968e509652babcaf895496415557bd30",
+    "results/cohort.json": "4a0879fd86f90ea7d6469f2fe9597573c95a7b90e5b5d2173139528f9f44e91e",
+    "results/source-validation.json": "1050f1f72fc219495526f3a42a0598a1976c54ef3ce928180a9382d4d6c79388",
+    "results/bootstrap-plan.json": "0e106c97ebea361292cb2eed029c71d939d8a677829b4140228359c8d47554bc",
+    "vendor/helm/LICENSE": "6c989acbb367e521d0da7ff86484f7004d16d511aae0eee9c4e029801b1a4fae",
+    "vendor/helm/reeval_runner.py": "6c93e5ed754e5702b67d403bbe8395418c1514439f2959eb4f6b5b486433418f",
+    "src/microscope.py": "89f421aa23faeb35a1da3ded06f78234c2523f23ba47c190406b9bfe8623bbf8",
+    "scripts/acquire.py": "5888300df6472424e8778ae4b36536cb45e5bbbc628a4a486d0ae9218ceb26cb",
+    "scripts/check_results.py": "9db98e48dd1af4f6931137539c4a945d13264a86543878d5eff6255291334da6",
+    "scripts/check_source.py": "5ed265762e00bc6a80b3d70daeaf7b24b888e55a834c244256fd1e29a5ac0a53",
+    "scripts/check_summary.py": "ee5c4d45151d70f0e112ca621f951af5180d1876c2edfd1f44c3d6dd79535c96",
+    "scripts/freeze.py": "9d47ad11301c78eb7a8011834880e67c21c0ac1b3ea545a3924b13744d5085c9",
+    "scripts/prepare.py": "c9a99066790797131e8de973810b29df7bbd9c998dabe850569842ab3cd98537",
+    "scripts/run.py": "5fba5103a55554161c0e1cbd5b0dd03415e369de4d6d7bd08385acb889a24f77",
+    "scripts/structure.py": "7ab2011b0c6f7869415bee2c1ab411e0f20dda5f40a11d9e6579493780229489",
+    "scripts/summarize.py": "addb4d6b4fbb553c21f77fbdf3098ddc894ca58c7e6b2814790e02328c7ff5b3",
+    "tests/test_study.py": "2cc5bdb5514ed0bd60e0d0779f440b29ded6cd84ab5f87d1f258650c710354b6",
+    "tests/test_summary.py": "f913181aed0a4e6d0a06b3fd07c9bd7ce4f128ab56a4e98fd19b42187f6150b3"
+  },
+  "environment": {
+    "python": "3.11.14",
+    "platform": "macOS-26.6-arm64-arm-64bit",
+    "machine": "arm64",
+    "logical_cpus": 12,
+    "memory_bytes": 25769803776,
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "torch": "2.15.0",
+    "torch_threads": 1,
+    "cuda_available": false,
+    "model_inference_or_mps_used": false
+  },
+  "source_scope": "unchanged Apache2 HELM numerical component on saved MIT-labelled responses; no model/provider calls"
+}

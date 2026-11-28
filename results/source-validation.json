@@ -1,0 +1,9 @@
+{
+  "source_sha256": "01006b4ecbdb98ee2f3b6906caa81eaf188ea89efdce9328bcfe57fdcd29beff",
+  "selected_sha256": "684afdac9f902d5897be43877adcca4f968e509652babcaf895496415557bd30",
+  "source_cells_checked": 7680,
+  "calibration_cells": 4352,
+  "all_selected_item_ids_and_labels_match": true,
+  "split_models_match": true,
+  "passed": true
+}
