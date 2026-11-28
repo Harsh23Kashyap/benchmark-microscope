@@ -1,0 +1,530 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="A real-response experiment in smaller model evaluations: inspect the sampled questions, task priorities, score errors and approximate intervals."
+    />
+    <meta name="theme-color" content="#f4f1e8" />
+    <meta property="og:title" content="Benchmark Microscope — Harsh Kashyap" />
+    <meta
+      property="og:description"
+      content="What does a smaller model evaluation miss? A reproducible measurement study and interactive replay of real responses."
+    />
+    <meta property="og:type" content="website" />
+    <title>Benchmark Microscope · Harsh Kashyap</title>
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link
+      rel="preload"
+      href="fonts/karla/karla-normal-200-800-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link
+      rel="preload"
+      href="fonts/azeret-mono/azeret-mono-normal-100-900-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style id="ui-page-styles">
+      @@STYLES@@;
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#workbench">Skip to the measurement tool</a>
+    <main id="ui-content">
+      <nav class="site-nav wrap" aria-label="Main navigation">
+        <a class="wordmark" href="#top"
+          ><svg viewBox="0 0 28 28" fill="none" aria-hidden="true">
+            <path
+              d="M5 4v20M23 4v20M5 8h18M5 20h18M10 4v4M18 4v4M10 20v4M18 20v4"
+              stroke="currentColor"
+              stroke-width="1.5"
+            />
+            <circle cx="14" cy="14" r="3" fill="currentColor" /></svg
+          >Benchmark Microscope</a
+        >
+        <div class="nav-links">
+          <a href="#workbench">Inspect</a><a href="#findings">Findings</a
+          ><a href="https://github.com/Harsh23Kashyap/benchmark-microscope"
+            >Repository</a
+          ><button
+            class="theme-button"
+            id="theme-toggle"
+            type="button"
+            aria-pressed="false"
+          >
+            Dark theme
+          </button>
+        </div>
+      </nav>
+      <section class="hero wrap" id="top" aria-labelledby="page-title">
+        <div class="hero-copy">
+          <span class="eyebrow"
+            >A response-measurement study by Harsh Kashyap</span
+          >
+          <h1 id="page-title">Look past <br />the sample</h1>
+          <p>
+            Replay real model responses to see how a question budget changes the
+            score. Shift the task priorities, then compare the estimate with the
+            full selected bank.
+          </p>
+          <div class="hero-actions">
+            <a class="primary" href="#workbench">Inspect the saved runs</a
+            ><a href="#findings">Read the findings</a>
+          </div>
+        </div>
+        <figure class="hero-instrument">
+          <div class="instrument-top">
+            <span>One budget, four tasks</span><span>103 / 256 questions</span>
+          </div>
+          @@HERO_FIGURE@@
+          <figcaption class="instrument-caption">
+            <span class="caption"
+              >An actual saved allocation<br />@@HERO_MODEL@@ · coverage
+              CAT</span
+            ><span class="caption"
+              ><span class="reference-mark" aria-hidden="true"></span>64 items
+              per task<br />Uniform task priorities</span
+            >
+          </figcaption>
+        </figure>
+      </section>
+      <section
+        class="finding wrap"
+        id="findings"
+        aria-labelledby="finding-title"
+      >
+        <div class="finding-copy">
+          <span class="eyebrow">The prespecified comparison</span>
+          <h2 id="finding-title">@@PRIMARY_TITLE@@</h2>
+          <p>@@PRIMARY_COPY@@</p>
+          <p class="study-note">
+            103 questions · four focused task mixtures · equal provider weights
+          </p>
+          <a href="#comparison">Compare every control</a>
+        </div>
+        <dl class="primary-readout">
+          <div>
+            <dt>Coverage CAT error</dt>
+            <dd>@@EXTENSION_MAE@@<small>Mean absolute score error</small></dd>
+          </div>
+          <div>
+            <dt>@@CONTROL_LABEL@@ error</dt>
+            <dd>
+              @@CONTROL_MAE@@<small
+                >Strongest control selected on development</small
+              >
+            </dd>
+          </div>
+        </dl>
+      </section>
+      <section
+        class="workbench wrap"
+        id="workbench"
+        aria-labelledby="workbench-title"
+      >
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">The application</span>
+            <h2 id="workbench-title">Which questions did the test see?</h2>
+            <p>
+              Choose a saved run. Each mark is one question; the complete
+              selected bank provides the reference score.
+            </p>
+          </div>
+          <a href="data.json" download>Download application data</a>
+        </div>
+        <p class="study-note">
+          Nine historical model IDs · four selected tasks · three repeated
+          question orderings. This is a finite-bank replay; the controls make no
+          new model requests.
+        </p>
+        <noscript
+          ><p class="no-js-note">
+            The findings and source evidence remain readable with JavaScript
+            disabled. Enable JavaScript to change the saved run, or download the
+            numeric data.
+          </p></noscript
+        >
+        <div id="data-error" class="source-state" role="alert" hidden>
+          <h3>The saved runs could not load</h3>
+          <p>
+            Reload this page, or open the numeric results in the repository.
+          </p>
+          <button type="button" id="retry-data">Reload saved runs</button>
+          <a
+            href="https://github.com/Harsh23Kashyap/benchmark-microscope/tree/main/results"
+            >Open results</a
+          >
+        </div>
+        <div class="workbench-grid">
+          <section class="model-picker" aria-label="Held-out model selector">
+            <label for="model-search">Find a model</label
+            ><input
+              id="model-search"
+              type="search"
+              autocomplete="off"
+              placeholder="Model or provider"
+              aria-describedby="model-count"
+            />
+            <div
+              class="provider-filters"
+              role="group"
+              aria-label="Filter model provider"
+            >
+              <button type="button" data-provider="all" aria-pressed="true">
+                All</button
+              ><button type="button" data-provider="ai21" aria-pressed="false">
+                AI21</button
+              ><button
+                type="button"
+                data-provider="AlephAlpha"
+                aria-pressed="false"
+              >
+                Aleph Alpha</button
+              ><button
+                type="button"
+                data-provider="cohere"
+                aria-pressed="false"
+              >
+                Cohere
+              </button>
+            </div>
+            <p class="model-count" id="model-count" role="status">
+              9 of 9 models
+            </p>
+            <ul class="model-list" id="model-list">
+              @@MODEL_BUTTONS@@
+            </ul>
+            <div class="empty-models" id="empty-models" hidden>
+              <p>No model matches this search</p>
+              <button type="button" id="reset-model-search">
+                Reset search
+              </button>
+            </div>
+          </section>
+          <div class="app-content">
+            <fieldset class="app-controls" id="run-controls" disabled>
+              <legend class="visually-hidden">
+                Choose a saved evaluation run
+              </legend>
+              <fieldset class="control-line">
+                <legend class="control-label">Question selection</legend>
+                <div class="method-options">@@METHOD_CONTROLS@@</div>
+                <p class="control-description" id="method-description">
+                  @@INITIAL_METHOD_DESCRIPTION@@
+                </p>
+              </fieldset>
+              <div class="control-line">
+                <span class="control-label" id="mixture-label"
+                  >What should the score emphasize?</span
+                >
+                <div
+                  class="mixture-options"
+                  role="group"
+                  aria-labelledby="mixture-label"
+                >
+                  @@MIXTURE_CONTROLS@@
+                </div>
+                <p class="control-description" id="mixture-description">
+                  Each task contributes 25% of the reference score
+                </p>
+              </div>
+              <div class="budget-strip">
+                <div class="budget-control">
+                  <label for="budget"
+                    ><span>Question budget</span
+                    ><output id="budget-output" for="budget"
+                      >103 / 256</output
+                    ></label
+                  ><input
+                    id="budget"
+                    type="range"
+                    min="0"
+                    max="2"
+                    step="1"
+                    value="2"
+                    aria-valuetext="103 of 256 questions, 40 percent budget"
+                  />
+                  <div class="budget-stops" aria-hidden="true">
+                    <span>26 · 10%</span><span>52 · 20%</span
+                    ><span>103 · 40%</span>
+                  </div>
+                </div>
+                <div class="seed-control">
+                  <label for="seed">Question ordering</label
+                  ><select id="seed">
+                    <option value="20261128">Ordering 1</option>
+                    <option value="20261129">Ordering 2</option>
+                    <option value="20261130">Ordering 3</option>
+                  </select>
+                </div>
+              </div>
+            </fieldset>
+            <p class="bench-status" id="bench-status" role="status">
+              Loading the saved controls
+            </p>
+            <h3 class="selected-heading" id="selected-model">
+              <small>Selected held-out model</small>@@INITIAL_MODEL@@
+            </h3>
+            <div
+              class="measurement"
+              id="measurement"
+              role="group"
+              aria-label="Estimate and complete-bank reference"
+            >
+              @@INITIAL_MEASUREMENT@@
+            </div>
+            <figure class="sampling-figure" aria-labelledby="sampling-title">
+              <div class="figure-top">
+                <h3 id="sampling-title">The sampled question field</h3>
+                <div class="figure-actions">
+                  <button type="button" id="replay-sampling" disabled>
+                    Replay sampling</button
+                  ><button type="button" id="pause-sampling" disabled>
+                    Pause
+                  </button>
+                </div>
+              </div>
+              <p class="sampling-progress" id="sampling-progress" role="status">
+                Saved 103-query sequence
+              </p>
+              <div class="sampling-panels" id="sampling-panels">
+                @@INITIAL_MATRIX@@
+              </div>
+              <figcaption class="figure-legend">
+                <span
+                  ><span class="legend-square" aria-hidden="true"></span
+                  >Queried, correct</span
+                ><span
+                  ><span class="legend-cross" aria-hidden="true">×</span
+                  >Queried, incorrect</span
+                ><span
+                  ><span class="legend-square unseen" aria-hidden="true"></span
+                  >Unqueried</span
+                >
+              </figcaption>
+            </figure>
+            <dl class="task-summary" id="task-summary">
+              @@INITIAL_TASK_COUNTS@@
+            </dl>
+            <details class="data-details">
+              <summary>Read the selected run as a table</summary>
+              <div
+                class="table-scroll"
+                role="region"
+                tabindex="0"
+                aria-label="Selected model task scores and query counts"
+              >
+                <table>
+                  <thead>
+                    <tr>
+                      <th scope="col">Task</th>
+                      <th scope="col">Asked</th>
+                      <th scope="col">Estimate</th>
+                      <th scope="col">Reference</th>
+                      <th scope="col">Absolute error</th>
+                    </tr>
+                  </thead>
+                  <tbody id="run-table">
+                    @@INITIAL_RUN_ROWS@@
+                  </tbody>
+                </table>
+              </div>
+              <p>
+                Modelled intervals use queried-prefix information and omit
+                calibration uncertainty. Their empirical coverage appears in the
+                control comparison.
+              </p>
+            </details>
+          </div>
+        </div>
+      </section>
+      <section
+        class="comparisons wrap"
+        id="comparison"
+        aria-labelledby="comparison-title"
+      >
+        <div class="section-heading">
+          <div>
+            <span class="eyebrow">All prespecified controls</span>
+            <h2 id="comparison-title">Error as the budget grows</h2>
+            <p>
+              The selected task mixture updates this plot. Every line connects
+              three measured budgets, averaging the same nine held-out model
+              IDs. The primary comparison beside it gives each provider equal
+              weight across four focused mixtures.
+            </p>
+          </div>
+        </div>
+        <div class="comparison-layout">
+          <figure class="comparison-chart">
+            <p class="caption" id="comparison-mixture">
+              Uniform task priorities · absolute score error in percentage
+              points
+            </p>
+            <div class="chart-plot" id="comparison-plot">
+              @@INITIAL_COMPARISON@@
+            </div>
+            <div class="chart-axes" aria-hidden="true">
+              <span>26</span><span>52</span><span>103</span>
+            </div>
+            <figcaption class="chart-legend" id="comparison-legend">
+              @@COMPARISON_LEGEND@@
+            </figcaption>
+          </figure>
+          <div class="comparison-aside">
+            <div>
+              <p>Primary comparison · 103 questions</p>
+              <p class="big-delta">@@PRIMARY_DELTA@@</p>
+              <p class="readout-caption">
+                Four focused task mixtures<br />Coverage CAT minus
+                @@CONTROL_LABEL@@<br />@@PRIMARY_INTERVAL@@
+              </p>
+            </div>
+            <p>@@PRIMARY_BOUNDARY_COPY@@</p>
+          </div>
+        </div>
+        <details class="data-details">
+          <summary>Compare errors, coverage and task balance</summary>
+          <div
+            class="table-scroll"
+            role="region"
+            tabindex="0"
+            aria-label="All methods at the selected budget and task mixture"
+          >
+            <table>
+              <thead>
+                <tr>
+                  <th scope="col">Method</th>
+                  <th scope="col">Score error</th>
+                  <th scope="col">Worst-task error</th>
+                  <th scope="col">Approx. interval coverage</th>
+                  <th scope="col">Rank correlation</th>
+                </tr>
+              </thead>
+              <tbody id="comparison-table">
+                @@INITIAL_COMPARISON_ROWS@@
+              </tbody>
+            </table>
+          </div>
+          <p>
+            Intervals are conditional approximations. Random controls have no
+            interval from this implementation. Ordering repeats and task
+            mixtures are not independent models.
+          </p>
+        </details>
+      </section>
+      <section class="methods wrap" id="method" aria-labelledby="method-title">
+        <div class="methods-grid">
+          <div class="methods-intro">
+            <span class="eyebrow">What this study adds</span>
+            <h2 id="method-title">An allocation test on real responses</h2>
+            <p>
+              Truong and colleagues study model-based evaluation through
+              item-response theory. This project asks a smaller practical
+              question: where should a limited evaluation spend its next
+              question when task priorities change?
+            </p>
+            <a href="https://arxiv.org/abs/2503.13335"
+              >Read the original paper</a
+            >
+          </div>
+          <div>
+            <details>
+              <summary>The actual experiment</summary>
+              <p>@@STUDY_DESCRIPTION@@</p>
+              <p>
+                The complete-case IMDB pool contains only
+                <strong>73 items</strong>; 64 were selected by a frozen hash
+                order. These are historical released model IDs and a small
+                shared bank, so the plots do not establish full-benchmark or
+                current-model rankings.
+              </p>
+            </details>
+            <details>
+              <summary>The extension and the stronger controls</summary>
+              <p>
+                Coverage CAT reserves at least 10% of each measured budget for
+                every task, then uses a conditional variance-reduction
+                heuristic. Balanced task CAT and a target-aware mixture-quota
+                CAT provide stronger comparisons than pooled CAT alone.
+              </p>
+              <p>
+                Every adaptive arm uses the same unchanged native HELM numerical
+                estimator against saved responses. Only the 17 calibration-model
+                columns determine item parameters. The development comparison
+                selects one control before the held-out replay.
+              </p>
+              <p>
+                The allocation heuristic applies known measurement and
+                content-balancing ideas. It does not reproduce the paper’s
+                neural amortization or question generator.
+              </p>
+            </details>
+            <details>
+              <summary>Where the evidence stops</summary>
+              <p>@@NUMERICAL_LIMIT_COPY@@</p>
+              <p>
+                The primary uncertainty interval resamples just
+                <strong>three provider clusters</strong>. Repeated orderings,
+                task mixtures and model versions remain inside those clusters.
+                Interval coverage is measured against the selected finite bank;
+                it is not a 95% guarantee for new data.
+              </p>
+              <p>
+                A next study could add unequal question costs, more task
+                families and a test on new items. Those extensions have not been
+                run here. The working application demonstrates saved-budget
+                inspection and task-priority changes.
+              </p>
+            </details>
+            <details>
+              <summary>Reading, source identity and reproducibility</summary>
+              <p>
+                The central 25-page paper was read through its full extracted
+                text, alongside the selected licensed HELM implementation and
+                data card. The project preserves a pre-score protocol, input
+                hashes, source bindings, native outputs and independent
+                recounts.
+              </p>
+              <p>@@VALIDATION_DESCRIPTION@@</p>
+              <div class="evidence-links">
+                <a
+                  href="https://github.com/Harsh23Kashyap/benchmark-microscope/blob/main/PROTOCOL.md"
+                  >Frozen protocol</a
+                ><a
+                  href="https://github.com/Harsh23Kashyap/benchmark-microscope/blob/main/FINDINGS.md"
+                  >Full findings</a
+                ><a
+                  href="https://github.com/Harsh23Kashyap/benchmark-microscope/blob/main/SOURCES.md"
+                  >Sources and reading</a
+                ><a href="summary.json" download>Summary JSON</a
+                ><a href="provenance.json" download>Input hashes</a
+                ><a
+                  href="https://github.com/Harsh23Kashyap/benchmark-microscope/tree/main/results"
+                  >Raw measured runs</a
+                >
+              </div>
+            </details>
+          </div>
+        </div>
+      </section>
+      <footer class="site-footer wrap">
+        <p>
+          Harsh Kashyap · Built with Codex assistance. The released data,
+          original research and native numerical components are credited in
+          Sources. All displayed results come from the saved, checked replay.
+        </p>
+        <a href="#top">Back to the instrument ↑</a>
+      </footer>
+    </main>
+    @@EDITOR@@
+    <script src="app.js" defer></script>
+  </body>
+</html>

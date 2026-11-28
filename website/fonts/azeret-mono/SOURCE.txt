@@ -1,0 +1,13 @@
+Font: Azeret Mono
+Designer: Displaay, Martin Vácha
+Licence: SIL Open Font License 1.1 (ofl/)
+Licence files: OFL.txt
+Source: https://fonts.google.com/specimen/Azeret+Mono
+CSS2 request: https://fonts.googleapis.com/css2?family=Azeret+Mono:ital,wght@0,100..900;1,100..900&display=swap
+Retrieved: 2026-11-28 (UTC) by fonts.py (/ui skill)
+Files:
+  azeret-mono-italic-100-900-latin.woff2  (italic 100 900, latin)
+  azeret-mono-normal-100-900-latin.woff2  (normal 100 900, latin)
+  OFL.txt  (licence)
+
+Licence reminder: keep the licence file with the fonts; do not sell the fonts on their own.

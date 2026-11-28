@@ -1,0 +1,8 @@
+{
+  "primary_title": "The coverage rule missed its target",
+  "primary_copy": "At 103 questions, Coverage CAT increased mean score error from 0.813 to 1.275 percentage points across the focused mixtures. Mean worst-task error fell from 7.55 to 5.65 points.",
+  "primary_boundary_copy": "Mean worst-task error fell by 1.90 points. The prespecified aggregate-error target was missed.",
+  "study_description": "The bank contains 64 questions per task and 30 historical model IDs. Seventeen calibration IDs fit the item parameters, four development IDs select the stronger control, and nine held-out IDs supply 810 saved trajectories. Six methods share the same responses, three orderings and five task mixtures.",
+  "numerical_limit_copy": "Some numerical ability estimates saturate. Mixed-response prefixes can stop with a nonzero gradient. These diagnostics are retained, and the approximate intervals omit calibration uncertainty.",
+  "validation_description": "Independent checkers rebuilt all 810 held-out trajectories and 2,430 checkpoints, reproduced 100 uncached native inputs with no observed difference, and recounted all 90 comparisons and 2,000 saved bootstrap draws."
+}
