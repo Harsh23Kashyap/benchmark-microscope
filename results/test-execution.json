@@ -1,0 +1,16 @@
+{
+  "split": "test",
+  "trajectories": 810,
+  "checkpoint_rows": 2430,
+  "native_executions": 8314,
+  "native_cache_hits": 47306,
+  "seconds": 577.765506959,
+  "raw_sha256": "7426c69f372f2c9f46dfc9d6748720c6748945b0761a2aa1e3cbddccabf08204",
+  "calibration_sha256": "31db92e03b6137e682fa394b5b2680d4f86763a8ed647d3d4aa8ae1231831457",
+  "python": "3.11.14",
+  "platform": "macOS-26.6-arm64-arm-64bit",
+  "torch": "2.15.0",
+  "torch_threads": 1,
+  "native_device": "cpu",
+  "cache_changes_counterfactual_query_budget": false
+}

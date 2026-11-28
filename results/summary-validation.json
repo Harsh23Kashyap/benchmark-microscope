@@ -1,0 +1,6 @@
+{
+  "primary_and_all_90_comparisons_checked": true,
+  "paired_bootstrap_draws": 2000,
+  "scalar_rank_correlation_recounts": 270,
+  "passed": true
+}
