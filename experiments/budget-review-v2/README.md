@@ -1,0 +1,7 @@
+# Saved-budget review integration
+
+The user-directed faster pass adds a retrospective budget decision memo to the existing replay. Readers specify aggregate-error and mean-worst-task-error limits, select one of five saved task mixtures, inspect all six controls and all three budgets, and export the smallest qualifying saved budget for each method with the exact underlying rows. This is a descriptive screen over a fixed cohort, not prospective sample-size certification, a new adaptive selector or a new model result.
+
+Keep the focused provider-balanced primary failure first: Coverage CAT1.2754pp error versus Mixture-quota CAT0.8133pp, +0.4621pp. The equal-mixture advantage is a separate ordinary-mean diagnostic. Limits on the new memo use the saved 27 model/ordering observations per comparison, not the provider-balanced primary. Approximate interval coverage must stay explicit; no supplied interval remains null. No new inference or calibration study. Original all67 files,22scientific seals, contact hold and failure history stay unchanged. Native application and publication remain pending.
+
+Design: preserve the Karla/Azeret measurement identity, concise result/action opening, one comparison workspace and progressive method disclosure. Show error and task-balance limits separately, retain all budgets even if none meets both, show actual mean query allocation, preserve original trajectory replay and editor/fonts. Missing evidence fails rather than becoming zero error. Proposed broader-bank/unequal-cost/new-item study remains unrun.
