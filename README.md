@@ -49,4 +49,4 @@ The original paper is Truong and colleagues' [Reliable and Efficient Amortized M
 
 The results apply to a small selected bank and historical model IDs. Only three provider clusters support the descriptive uncertainty intervals. Repeated orderings and task mixtures are not independent models. Native optimizer saturation and nonzero gradient diagnostics remain visible. Conditional intervals omit calibration uncertainty; no new-item, production-reliability or speedup guarantee follows.
 
-This is independent work by Harsh Kashyap with Codex assistance. It is not affiliated with or endorsed by the paper's authors. The professor's current applicant-contact instructions are respected; no joining inquiry is sent by this project.
+This is independent work by Harsh Kashyap. It is not affiliated with or endorsed by the paper's authors. The professor's current applicant-contact instructions are respected; no joining inquiry is sent by this project.
