@@ -14,5 +14,6 @@
       "before": "03943a10e70b3800299e264fc239b13449b6182a3880b39417ae6d96c14a143f",
       "after": "a9a631c974680e3e261bb333971a75d973ba57be5653dfea5df7d363b3f2cbab"
     }
-  }
+  },
+  "requires_original_git_head": true
 }
