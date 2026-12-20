@@ -24,6 +24,9 @@ The complete protocol and source ledger were frozen before calibration or outcom
 
 Python 3.11 is used for the recorded study. The exact package environment is in [requirements.lock](requirements.lock).
 
+
+For the commands below, first use the isolated research checkout described in the [reproduction guide](presentation/REPRODUCING.md). This branch also contains maintained website and publishing changes.
+
 ```sh
 python3.11 -m venv .venv
 .venv/bin/python -m pip install -r requirements.lock
